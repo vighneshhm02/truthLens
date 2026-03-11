@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-gray-950 text-gray-100;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode override */
+body.light {
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-600 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-500;
+}
+
+body.light ::-webkit-scrollbar-track {
+  @apply bg-gray-200;
+}
+body.light ::-webkit-scrollbar-thumb {
+  @apply bg-primary-400;
+}
+
+/* ── Card base ───────────────────────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-gray-800 bg-gray-900 shadow-xl;
+    transition: border-color 0.2s ease;
+  }
+  .card:hover {
+    @apply border-gray-700;
+  }
+
+  body.light .card {
+    @apply border-gray-200 bg-white shadow-md;
+  }
+  body.light .card:hover {
+    @apply border-gray-300;
+  }
+
+  /* Verdict badges */
+  .badge-real {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold
+           bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+  .badge-fake {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold
+           bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+  .badge-uncertain {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold
+           bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+
+  body.light .badge-real    { @apply bg-emerald-100 text-emerald-700 border-emerald-300; }
+  body.light .badge-fake    { @apply bg-red-100     text-red-700     border-red-300;     }
+  body.light .badge-uncertain { @apply bg-amber-100  text-amber-700   border-amber-300;   }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-6 py-3 font-semibold text-white
+           bg-primary-600 hover:bg-primary-500
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2
+           focus:ring-offset-gray-900;
+  }
+
+  body.light .btn-primary {
+    @apply focus:ring-offset-white;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-4 py-2 font-medium text-gray-300
+           border border-gray-700 hover:border-gray-500 hover:text-white
+           bg-transparent hover:bg-gray-800
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-gray-500;
+  }
+
+  body.light .btn-ghost {
+    @apply text-gray-600 border-gray-300 hover:border-gray-400 hover:text-gray-900
+           hover:bg-gray-100;
+  }
+
+  /* Textarea / input */
+  .input-field {
+    @apply w-full rounded-xl border border-gray-700 bg-gray-800
+           px-4 py-3 text-gray-100 placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200 resize-none;
+  }
+
+  body.light .input-field {
+    @apply border-gray-300 bg-white text-gray-900 placeholder-gray-400;
+  }
+
+  /* Tab button */
+  .tab-btn {
+    @apply flex-1 py-2.5 text-sm font-medium rounded-lg transition-all duration-200;
+  }
+  .tab-btn.active {
+    @apply bg-primary-600 text-white shadow-md;
+  }
+  .tab-btn:not(.active) {
+    @apply text-gray-400 hover:text-gray-200 hover:bg-gray-800;
+  }
+
+  body.light .tab-btn.active  { @apply bg-primary-600 text-white; }
+  body.light .tab-btn:not(.active) { @apply text-gray-500 hover:text-gray-700 hover:bg-gray-100; }
+
+  /* Highlighted suspicious sentence */
+  .sentence-highlight {
+    @apply bg-red-500/15 border-l-2 border-red-500 pl-3 py-1.5 rounded-r-md
+           text-red-300 text-sm leading-relaxed;
+  }
+
+  body.light .sentence-highlight {
+    @apply bg-red-50 text-red-700 border-red-400;
+  }
+}
+
+/* ── Score meter animation ───────────────────────────────────────────────── */
+.meter-circle {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spinner 0.7s linear infinite;
+}
+
+/* ── Fade / slide animations ─────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-fade-in  { animation: fadeIn  0.4s ease-in-out; }
+.animate-slide-up { animation: slideUp 0.4s ease-out;    }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.history-table th {
+  @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-400;
+}
+.history-table td {
+  @apply px-4 py-3 text-sm text-gray-300;
+}
+body.light .history-table th { @apply text-gray-500; }
+body.light .history-table td { @apply text-gray-700; }
+
+.history-table tbody tr {
+  @apply border-t border-gray-800 hover:bg-gray-800/50 transition-colors duration-150;
+}
+body.light .history-table tbody tr {
+  @apply border-gray-100 hover:bg-gray-50;
+}
